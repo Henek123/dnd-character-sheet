@@ -1,6 +1,12 @@
+import "../styles/character-details.css";
+
 export default function CharacterDetailsPage({ values, onFieldChange }) {
   return (
     <section className="second-page">
+          <div className="page-heading">
+            <h2>Character details</h2>
+            <p>Your appearance, backstory, and adventures.</p>
+          </div>
           <div className="second-page-info flex-row-nowrap">
             <div className="second-page-name flex-col-rev-nowrap">
               <label htmlFor="name">Character name</label>
@@ -63,6 +69,10 @@ export default function CharacterDetailsPage({ values, onFieldChange }) {
                 <p>Treasure</p>
               </div>
             </div>
+          </div>
+          <div className="character-notes flex-col border-square">
+            <textarea id="character-notes" className="text-input" defaultValue={values["character-notes"] ?? ""} onChange={onFieldChange}></textarea>
+            <label htmlFor="character-notes">Notes</label>
           </div>
         </section>
   );

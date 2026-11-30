@@ -1,3 +1,5 @@
+import "../styles/spellcasting.css";
+
 const spellCounts = [12, 13, 13, 13, 9, 9, 9, 7, 7];
 const cantripCount = 8;
 
@@ -10,7 +12,7 @@ function Cantrips() {
       </div>
       {Array.from({ length: cantripCount }, (_, index) => (
         <div className="flex-row-nowrap center" key={index}>
-          <input type="text" className="cantrip" />
+          <input type="text" className="cantrip" aria-label={`Cantrip ${index + 1}`} />
         </div>
       ))}
     </div>
@@ -27,6 +29,7 @@ function SpellEntries({ level, count, values, onFieldChange }) {
           type="checkbox"
           id={preparedId}
           className={`prepared-${level}`}
+          aria-label={`Level ${level} spell ${index + 1} prepared`}
           checked={Boolean(values[preparedId])}
           onChange={onFieldChange}
         />
@@ -34,6 +37,7 @@ function SpellEntries({ level, count, values, onFieldChange }) {
           type="text"
           id={spellId}
           className={`spell-lvl-${level} full-width`}
+          aria-label={`Level ${level} spell ${index + 1}`}
           defaultValue={values[spellId] ?? ""}
           onChange={onFieldChange}
         />
@@ -42,20 +46,18 @@ function SpellEntries({ level, count, values, onFieldChange }) {
   });
 }
 
-function SpellCircle({ level, values, onFieldChange, showSlotLabels = false }) {
+function SpellCircle({ level, values, onFieldChange }) {
   return (
     <div className={`circle-${level} flex-col-nowrap border-grey`}>
-      {showSlotLabels && (
-        <div className="flex-row-nowrap full-width">
-          <div className="spell-level-desc"><p className="grey">Spell level</p></div>
-          <div className="total-slots-desc"><p className="grey">Slots Total</p></div>
-          <div className="expended-slots-desc"><p className="grey">Slots Expended</p></div>
-        </div>
-      )}
+      <div className="slot-labels full-width">
+        <div className="spell-level-desc"><p className="grey">Level</p></div>
+        <div className="total-slots-desc"><p className="grey">Slots Total</p></div>
+        <div className="expended-slots-desc"><p className="grey">Slots Expended</p></div>
+      </div>
       <div className="flex-row-nowrap circle-detail">
         <div className="spell-level"><p>{level}</p></div>
-        <div className="total-slots"><input type="number" className="slots-total" /></div>
-        <div className="expended-slots"><input type="number" className="slots-expended" /></div>
+        <div className="total-slots"><input type="number" className="slots-total" aria-label={`Level ${level} slots total`} /></div>
+        <div className="expended-slots"><input type="number" className="slots-expended" aria-label={`Level ${level} slots expended`} /></div>
       </div>
       <SpellEntries
         level={level}
@@ -70,6 +72,10 @@ function SpellCircle({ level, values, onFieldChange, showSlotLabels = false }) {
 export default function SpellcastingPage({ values, onFieldChange }) {
   return (
     <section className="third-page">
+      <div className="page-heading">
+        <h2>Spellcasting</h2>
+        <p>Keep track of your spells and spell slots.</p>
+      </div>
       <div className="spellcasting flex-row-nowrap">
         <div className="flex-col-rev-nowrap spell-class border-square">
           <label htmlFor="class-spellcasting">Spellcasting Class</label>
@@ -117,7 +123,7 @@ export default function SpellcastingPage({ values, onFieldChange }) {
       <div className="container flex-row-nowrap">
         <div className="sixth-column flex-col-nowrap">
           <Cantrips />
-          <SpellCircle level={1} values={values} onFieldChange={onFieldChange} showSlotLabels />
+          <SpellCircle level={1} values={values} onFieldChange={onFieldChange} />
           <SpellCircle level={2} values={values} onFieldChange={onFieldChange} />
         </div>
         <div className="seventh-column flex-col-nowrap">
