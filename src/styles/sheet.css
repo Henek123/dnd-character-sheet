@@ -50,7 +50,7 @@ section {
   margin-bottom: 14px;
 }
 
-.name, .char-details, .second-page-name, .apperance,
+.name, .char-details, .second-page-name, .appearance,
 .spell-class, .spellcasting-details, .ability-score > div,
 .inspiration-container, .proficiency-container, .saving-throws,
 .skills, .wis-passive, .border-square, .border-triangle,
@@ -68,7 +68,7 @@ section {
 }
 
 .name > div, .second-page-name, .spell-class,
-.char-details > div, .apperance > div, .spellcasting-details > div {
+.char-details > div, .appearance > div, .spellcasting-details > div {
   width: 100%;
   align-items: stretch;
   gap: 5px;
@@ -79,7 +79,7 @@ section {
   flex-direction: column-reverse;
 }
 
-.char-details, .apperance, .spellcasting-details {
+.char-details, .appearance, .spellcasting-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 14px;
@@ -151,7 +151,7 @@ textarea {
 }
 
 .first-column, .second-column, .third-column, .fourth-column,
-.fifth-column, .sixth-column, .seventh-column, .eigth-column {
+.fifth-column, .sixth-column, .seventh-column, .eighth-column {
   min-width: 0;
 }
 

@@ -3,7 +3,7 @@ import "../styles/spellcasting.css";
 const spellCounts = [12, 13, 13, 13, 9, 9, 9, 7, 7];
 const cantripCount = 8;
 
-function Cantrips() {
+function Cantrips({ values, onFieldChange }) {
   return (
     <div className="cantrips border-grey">
       <div className="flex-row-nowrap">
@@ -12,7 +12,7 @@ function Cantrips() {
       </div>
       {Array.from({ length: cantripCount }, (_, index) => (
         <div className="flex-row-nowrap center" key={index}>
-          <input type="text" className="cantrip" aria-label={`Cantrip ${index + 1}`} />
+          <input type="text" id={`cantrip-${index}`} className="cantrip" aria-label={`Cantrip ${index + 1}`} defaultValue={values[`cantrip-${index}`] ?? ""} onChange={onFieldChange} />
         </div>
       ))}
     </div>
@@ -56,8 +56,8 @@ function SpellCircle({ level, values, onFieldChange }) {
       </div>
       <div className="flex-row-nowrap circle-detail">
         <div className="spell-level"><p>{level}</p></div>
-        <div className="total-slots"><input type="number" className="slots-total" aria-label={`Level ${level} slots total`} /></div>
-        <div className="expended-slots"><input type="number" className="slots-expended" aria-label={`Level ${level} slots expended`} /></div>
+        <div className="total-slots"><input type="number" id={`slots-total-${level}`} className="slots-total" aria-label={`Level ${level} slots total`} defaultValue={values[`slots-total-${level}`] ?? ""} onChange={onFieldChange} /></div>
+        <div className="expended-slots"><input type="number" id={`slots-expended-${level}`} className="slots-expended" aria-label={`Level ${level} slots expended`} defaultValue={values[`slots-expended-${level}`] ?? ""} onChange={onFieldChange} /></div>
       </div>
       <SpellEntries
         level={level}
@@ -122,7 +122,7 @@ export default function SpellcastingPage({ values, onFieldChange }) {
       </div>
       <div className="container flex-row-nowrap">
         <div className="sixth-column flex-col-nowrap">
-          <Cantrips />
+          <Cantrips values={values} onFieldChange={onFieldChange} />
           <SpellCircle level={1} values={values} onFieldChange={onFieldChange} />
           <SpellCircle level={2} values={values} onFieldChange={onFieldChange} />
         </div>
@@ -131,7 +131,7 @@ export default function SpellcastingPage({ values, onFieldChange }) {
             <SpellCircle key={level} level={level} values={values} onFieldChange={onFieldChange} />
           ))}
         </div>
-        <div className="eigth-column flex-col-nowrap">
+        <div className="eighth-column flex-col-nowrap">
           {[6, 7, 8, 9].map((level) => (
             <SpellCircle key={level} level={level} values={values} onFieldChange={onFieldChange} />
           ))}

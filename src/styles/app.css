@@ -1,14 +1,16 @@
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--header-bg);
   color: #fff;
   border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 2px 8px rgba(39, 36, 58, 0.04);
 }
 
 .app-header-content {
-  max-width: 1440px;
   min-height: 80px;
-  margin: 0 auto;
-  padding: 16px 24px;
+  padding: 5px 16px 5px 5px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,41 +20,53 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  min-width: 0;
+  gap: 5px;
 }
 
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  min-height: 40px;
-  padding: 6px;
-  color: #e2d5ff;
-  background: #453b56;
-  border: 1px solid #6d5e83;
-  border-radius: 10px;
-  font-weight: 700;
+  width: 70px;
+  height: 70px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #ed1c24;
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 2rem;
 }
 
 .theme-toggle {
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid #77678e;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 10px;
+  border: 0;
+  border-radius: 5px;
   color: #fff;
   background: transparent;
-  font-weight: 600;
   cursor: pointer;
+  transition: color 200ms ease;
 }
 
 .theme-toggle:hover {
-  background: #453b56;
+  color: var(--color-primary);
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .app-footer {
@@ -106,6 +120,12 @@ main {
   color: var(--color-primary-hover);
 }
 
+@media (max-width: 1000px) {
+  .brand-prefix {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .sheet-tabs {
     display: grid;
@@ -119,12 +139,22 @@ main {
   }
 
   .app-header-content {
-    min-height: 68px;
-    padding: 12px 16px;
+    padding: 5px 8px 5px 4px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
   }
 
   .brand h1 {
-    font-size: 1rem;
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 400px) {
+    .brand h1 {
+      font-size: 1.125rem;
+    }
   }
 
   main {

@@ -6,12 +6,7 @@ import FirstPage from "./components/FirstPage";
 import CharacterDetailsPage from "./components/CharacterDetailsPage";
 import Footer from "./components/Footer";
 import SpellcastingPage from "./components/SpellcastingPage";
-import {
-  calculateSheet,
-  getBonusBase,
-  proficiencyBonusForClass,
-  readSavedValues,
-} from "./domain/characterSheet";
+import useCharacterSheet from "./hooks/useCharacterSheet";
 
 const themeStorageKey = "dnd-character-sheet-theme";
 const tabs = [
@@ -21,16 +16,13 @@ const tabs = [
 ];
 
 function App() {
-  const [values, setValues] = useState(() => readSavedValues(window.localStorage));
+  const { values, derived, abilityBonuses, handleFieldChange, handleBonusChange, handleBonusBlur } = useCharacterSheet();
   const [activeTab, setActiveTab] = useState("character");
   const tabRefs = useRef([]);
   const [theme, setTheme] = useState(() => {
     const savedTheme = window.localStorage.getItem(themeStorageKey);
     return savedTheme === "dark" ? "dark" : "light";
   });
-  const [bonusDrafts, setBonusDrafts] = useState({});
-  const { abilityBonuses, bonuses, passiveWis } = calculateSheet(values);
-  const derived = { ...bonuses, passiveWis };
 
   function handleTabKeyDown(event, index) {
     let nextIndex;
@@ -51,77 +43,34 @@ function App() {
     setTheme(nextTheme);
   }
 
-  function handleFieldChange(event) {
-    const { id, type, checked, value, className } = event.target;
-    if (!id) return;
-
-    const fieldValue = type === "checkbox" ? checked : value;
-    setValues((current) => {
-      const next = { ...current, [id]: fieldValue };
-      if (id === "class") {
-        next.proficiency = String(proficiencyBonusForClass(value));
-        window.localStorage.setItem("proficiency", next.proficiency);
-      }
-
-      if (
-        className.split(/\s+/).includes("text-input")
-        || className.split(/\s+/).includes("ability")
-        || id.startsWith("spell-lvl-")
-      ) {
-        window.localStorage.setItem(id, value);
-      } else if (type === "checkbox" && (
-        className.split(/\s+/).includes("skill")
-        || className.split(/\s+/).includes("saves")
-        || className.split(/\s+/).some((name) => name.startsWith("prepared-"))
-      )) {
-        if (checked) window.localStorage.setItem(id, "true");
-        else window.localStorage.removeItem(id);
-      }
-      return next;
-    });
-  }
-
-  function handleBonusChange(event) {
-    const { id, value } = event.target;
-    setBonusDrafts((drafts) => ({ ...drafts, [id]: value }));
-  }
-
-  function handleBonusBlur(event) {
-    const { id } = event.target;
-    const base = getBonusBase(values, id);
-    if (base === null) return;
-
-    const draft = bonusDrafts[id];
-    const userBonus = Number(draft) - base;
-    const key = `${id}-user`;
-    setValues((current) => {
-      const next = { ...current };
-      if (Number(draft) > Math.abs(base) && userBonus >= 1) {
-        next[key] = String(userBonus);
-        window.localStorage.setItem(key, String(userBonus));
-      } else {
-        delete next[key];
-        window.localStorage.removeItem(key);
-      }
-      return next;
-    });
-    setBonusDrafts((drafts) => {
-      const next = { ...drafts };
-      delete next[id];
-      return next;
-    });
-  }
-
   return (
     <div className="app" data-theme={theme}>
       <header className="app-header">
         <div className="app-header-content">
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true">D&amp;D</span>
-            <h1>Character Sheet</h1>
+            <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 3 57 17v30L32 61 7 47V17Z" />
+              <path d="M32 3 19 24 7 17m50 0L45 24 32 3M7 47l12-23 13 37m25-14L45 24 32 61M19 24h26M7 47l25 14 25-14" />
+            </svg>
+            <h1><span className="brand-prefix">Dungeons &amp; Dragons </span>Character Sheet</h1>
           </div>
-          <button type="button" className="theme-toggle" onClick={toggleTheme}>
-            {theme === "light" ? "Dark mode" : "Light mode"}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          >
+            {theme === "light" ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" />
+              </svg>
+            )}
           </button>
         </div>
       </header>

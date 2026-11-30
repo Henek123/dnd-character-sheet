@@ -9,7 +9,7 @@
   align-items: start;
 }
 
-.sixth-column, .seventh-column, .eigth-column {
+.sixth-column, .seventh-column, .eighth-column {
   display: grid;
   gap: 12px;
 }

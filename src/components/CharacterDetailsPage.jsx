@@ -12,7 +12,7 @@ export default function CharacterDetailsPage({ values, onFieldChange }) {
               <label htmlFor="name">Character name</label>
               <input type="text" id="name" className="text-input" defaultValue={values["name"] ?? ""} onChange={onFieldChange} />
             </div>
-            <div className="apperance flex-row-wrap">
+            <div className="appearance flex-row-wrap">
               <div className="flex-col-rev-nowrap">
                <label htmlFor="age">Age</label>
                <input type="number" id="age" className="text-input" defaultValue={values["age"] ?? ""} onChange={onFieldChange} />
@@ -41,13 +41,13 @@ export default function CharacterDetailsPage({ values, onFieldChange }) {
           </div>
           <div className="container">
             <div className="fourth-column">
-              <div className="char-apperance flex-col border-square">
+              <div className="char-appearance flex-col border-square">
                 <textarea id="apperance-char" className="text-input" defaultValue={values["apperance-char"] ?? ""} onChange={onFieldChange}></textarea>
-                <p>Character Apperance</p>
+                <p>Character Appearance</p>
               </div>
               <div className="char-backstory flex-col border-square">
                 <textarea id="backstory-char" className="text-input" defaultValue={values["backstory-char"] ?? ""} onChange={onFieldChange}></textarea>
-                <p>Character-backstory</p>
+                <p>Character Backstory</p>
               </div>
             </div>
             <div className="fifth-column">

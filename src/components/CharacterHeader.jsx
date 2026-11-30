@@ -25,7 +25,7 @@ export default function CharacterHeader({ values, onFieldChange }) {
                    <input type="text" id="race" className="text-input" defaultValue={values["race"] ?? ""} onChange={onFieldChange} />
                  </div>
                  <div className="flex-col-rev-nowrap">
-                   <label htmlFor="aligment">Aligment</label>
+                   <label htmlFor="aligment">Alignment</label>
                    <input type="text" id="aligment" className="text-input" defaultValue={values["aligment"] ?? ""} onChange={onFieldChange} />
                  </div>
                  <div className="flex-col-rev-nowrap">

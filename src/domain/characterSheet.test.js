@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateSheet, proficiencyBonusForClass } from "./characterSheet.js";
+import { calculateSheet, getBonusBase, proficiencyBonusForClass, readSavedValues } from "./characterSheet.js";
 
 test("proficiency bonus follows the D&D character level bands", () => {
   assert.equal(proficiencyBonusForClass("Wizard"), 2);
@@ -39,4 +39,31 @@ test("user-entered skill adjustments are added to the calculated bonus", () => {
   });
 
   assert.equal(result.bonuses["acrobatics-bonus"], "7");
+});
+
+test("passive perception includes a manual perception adjustment", () => {
+  const result = calculateSheet({
+    wisdom: "14",
+    proficiency: "2",
+    perception: true,
+    "perception-bonus-user": "-3",
+  });
+
+  assert.equal(result.bonuses["perception-bonus"], "1");
+  assert.equal(result.passiveWis, "11");
+  assert.equal(getBonusBase({ wisdom: "14", proficiency: "2", perception: true }, "perception-bonus"), 4);
+});
+
+test("saved proficiency overrides the class calculation, with a fallback for older data", () => {
+  function storageFor(entries) {
+    const data = new Map(Object.entries(entries));
+    return {
+      length: data.size,
+      key: (index) => [...data.keys()][index] ?? null,
+      getItem: (key) => data.get(key) ?? null,
+    };
+  }
+
+  assert.equal(readSavedValues(storageFor({ class: "Wizard 5", proficiency: "5" })).proficiency, "5");
+  assert.equal(readSavedValues(storageFor({ class: "Wizard 5" })).proficiency, "3");
 });
