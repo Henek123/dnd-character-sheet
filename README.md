@@ -18,21 +18,32 @@
 <!-- ABOUT THE PROJEC -->
 ## About The Project
 
-dnd-character-sheet is a website based on official design of the Dungeons & Dragons character sheet. It is based on flexbox model and JavaScript.
+dnd-character-sheet is a responsive Dungeons & Dragons character sheet built with React.
 * Proficiency bonus is calculated from the Class & Level input.
 * Ability bonus is calculated from the ability score.
 * Skills and saving throws are calculated from the ability bonus and proficiency bonus.
-* Every input is saved on change to local storage.
-* Every input is loaded after DOM is loaded.
-* If user increased skill bonus or saving throw increase is showed after the skill name.
+* Character details, ability scores, skills, saving throws, and prepared spells are saved in browser local storage.
+* Saved character data is restored when the sheet is opened again.
 * Passive wisdom is calculated from wisdom bonus and if proficient proficiency bonus.
 
 ## Used Technologies
 
+* React
+* Vite
 * JavaScript
-* HTML
 * CSS
-* RWD
+
+## Development
+
+Install dependencies with `npm install`, then start the development server with `npm run dev`.
+Open `http://localhost:3000/dnd-character-sheet/`.
+Run `npm run build` to create a production build.
+Run `npm test` to verify the character-sheet calculations.
+
+## GitHub Pages deployment
+
+Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+The included workflow builds the app and deploys `dist` when changes are pushed to `main`.
 
 
 ## Desktop view
